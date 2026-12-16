@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preview, initialize or check a project's Markdown memory. Python 3.9+, POSIX."""
+"""Initialize, check or follow a project's Markdown memory. Python 3.9+, POSIX."""
 import argparse
 import hashlib
 import json
@@ -11,10 +11,12 @@ from urllib.parse import unquote, urlsplit
 
 STARTER = Path(__file__).resolve().parents[1] / "starter"
 FILES = ("README.md", "AGENTS.md", "docs/project.md", "tasks/todo.md")
+HANDOFF = ("AGENTS.md", "tasks/todo.md", "docs/project.md")
 AGE = ("docs/context/project-context.md", "docs/context/ai-autonomy-policy.md",
        "docs/index.md", "docs/roadmaps", "docs/plans")
 ALLOWED = {".git", "LICENSE", "README.md"}
-LINK = re.compile(r'!?\[[^\]]*\]\(\s*(?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\s*\)')
+LINK = re.compile(r'!?\[[^\]]*\]\(\s*(?:<([^>]+)>|((?:[^\s()]|\([^\s()]*\))+))(?:\s+"[^"]*")?\s*\)')
+INLINE_CODE = re.compile(r'(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)')
 
 
 class Blocked(Exception):
@@ -149,24 +151,43 @@ def initialize(root, approval):
 
 def prose(text):
     fence = ""
+    comment = False
     for num, line in enumerate(text.splitlines(), 1):
+        line = re.sub(r'^(?: {0,3}> ?)+', '', line)
         if fence:
             if re.fullmatch(r' {0,3}' + fence[0] + '{' + str(len(fence)) + r',}\s*', line):
                 fence = ""
             continue
         begin = re.match(r' {0,3}(`{3,}|~{3,})', line)
-        if begin:
+        if begin and not comment:
             fence = begin[1]
             continue
-        yield num, re.sub(r'`[^`]*`', '', line)
+        line = INLINE_CODE.sub(" ", line)
+        if comment:
+            _, end, line = line.partition("-->")
+            if not end:
+                continue
+            comment = False
+        line = re.sub(r"<!--.*?-->", " ", line)
+        if "<!--" in line:
+            line = line.partition("<!--")[0]
+            comment = True
+        yield num, line
+
+
+def local_path(href):
+    url = urlsplit(href)
+    if url.scheme or url.netloc or not url.path:
+        return None
+    return unquote(url.path)
 
 
 def link_issue(root, source, href):
     try:
-        url = urlsplit(href)
-        if url.scheme or url.netloc or not url.path:
+        path = local_path(href)
+        if path is None:
             return None
-        dest = ((root / source).parent / unquote(url.path)).resolve()
+        dest = ((root / source).parent / path).resolve()
         if not dest.is_relative_to(root):
             return "越界引用"
         if not dest.exists():
@@ -174,6 +195,70 @@ def link_issue(root, source, href):
     except (OSError, ValueError, RuntimeError):
         return "无效路径"
     return None
+
+
+def route_file(root, name):
+    path = Path(name)
+    if path.is_absolute() or ".." in path.parts or not name.lower().endswith(".md"):
+        raise Blocked(f"请用项目根目录下的相对 Markdown 路径 {name!r}")
+    current = root
+    for part in path.parts:
+        current /= part
+        if current.is_symlink():
+            raise Blocked(f"路径含符号链接 {name!r}")
+    return path
+
+
+def points_to(root, source, line, target):
+    for match in LINK.finditer(line):
+        if match[0].startswith("!"):
+            continue
+        try:
+            href = local_path(match[1] or match[2])
+            if not href or href.endswith(("/", "/.")):
+                continue
+            path = source.parent / href
+            # Do not follow unrelated links or accept an absolute machine path.
+            if path.is_absolute() or Path(os.path.normpath(path)) != target:
+                continue
+            # An explicit link to a missing file is still an edge. The next step
+            # reports the missing file separately from a removed navigation link.
+            if not (root / target).exists() or (root / path).resolve(strict=True) == root / target:
+                return True
+        except (OSError, ValueError, RuntimeError):
+            continue
+    return False
+
+
+def walk(root, names):
+    """Check one explicit chain. Never crawl a project or execute its content."""
+    if len(names) < 2:
+        raise Blocked("自定义路线至少指定两个文件")
+    route = [route_file(root, name) for name in names]
+    for i, source in enumerate(route):
+        path = root / source
+        if not path.is_file():
+            print("缺少文件", source)
+            return 1
+        text = path.read_text(encoding="utf-8-sig")
+        if not text.strip():
+            print("空文件", source)
+            return 1
+        target = route[i + 1] if i + 1 < len(route) else None
+        edge = None
+        for num, line in prose(text):
+            if "待填写" in line:
+                print(f"{source}:{num} 残留占位符")
+                return 1
+            if target and not edge and points_to(root, source, line, target):
+                edge = num
+        if target:
+            if not edge:
+                print(f"缺少可用链接 {source} → {target}")
+                return 1
+            print(f"{source}:{edge} → {target}")
+    print("指定路线可达。未验证锚点、规则、证据时效或验收结论。")
+    return 0
 
 
 def check(root):
@@ -216,12 +301,17 @@ def main(argv=None):
     init.add_argument("target")
     init.add_argument("--apply", metavar="SHA256", help="应用当前预览摘要")
     subs.add_parser("check", help="只读检查").add_argument("target")
+    walk_cmd = subs.add_parser("walk", help="只读核对指定交接路线")
+    walk_cmd.add_argument("target")
+    walk_cmd.add_argument("files", nargs="*", help="依次给出相对路径，默认 AGENTS → 任务 → 项目约定")
     args = parser.parse_args(argv)
     try:
         root = target_root(args.target)
         print("目标", root)
         if args.action == "check":
             return check(root)
+        if args.action == "walk":
+            return walk(root, args.files or HANDOFF)
         if os.name != "posix":
             raise Blocked("初始化需要 POSIX 系统")
         return initialize(root, args.apply)

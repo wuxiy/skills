@@ -25,3 +25,15 @@
 - [w-batch-commit](../skills/w-batch-commit/SKILL.md) 复用当前 Agent 的上下文，按文件编号传入全部消息与分组，脚本只依赖 Python 标准库与 Git。已登记清单和 README。仅支持整文件和远端同名分支，失败保留已完成的批次。
 - 独立复制后运行 `python3 -B w-batch-commit/evals/test_batch_commit.py -v`。[9 项集成测试](../skills/w-batch-commit/evals/test_batch_commit.py) 在 Python 3.9.6 和 3.14.3、Git 2.50.1 下均通过。临时裸仓库验证两次提交只推一次、远端回读、未选暂存项保留、旧计划拒绝、钩子失败、领先提交与分叉等情况。
 - 插件清单严格校验、7 个技能入口和本地链接检查通过。隔离测试只使用本地裸远端，未量化 token 差异。实际发布时单独核对客户端触发和真实远端回读。
+
+## 项目记忆技能 1.1.0
+
+- [x] 核对[源仓库版本](https://github.com/wuxiy/agent-engineering-template/tree/25bcd8105243ccf39c97e7a1fdbb3902bb5b7a0a)、分发差异和现有技能入口。
+- [x] 将 [w-project-memory](../skills/w-project-memory/SKILL.md) 同步为独立包，保留原有许可与本地分发方式。
+- [x] 检查登记、独立初始化与交接断点，从现有分发入口复验并记录范围。
+
+### 同步与验证
+
+- 独立包的 8 个普通文件与源仓库展开结果逐字节一致。更新技能说明、脚本和三份模板，保留插件登记及许可。
+- 插件清单严格校验及 7 个技能的元数据、目录和 README 入口核对通过。隔离副本完成预览、过期摘要拒绝、保留既有 README、重复运行和占位符检查。
+- 从 Magpie 与 Codex 的现有链接运行 `walk`，正常路线通过，隐藏链接的反例返回 1，目标内容保持不变。验证范围为文件和脚本，未验证已开启会话的指令缓存。
