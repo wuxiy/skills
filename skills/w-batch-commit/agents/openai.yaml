@@ -1,0 +1,4 @@
+interface:
+  display_name: "分批提交与推送"
+  short_description: "按改动意图生成提交信息，由脚本分批提交并按授权一次推送、回读远端"
+  default_prompt: "请用 $w-batch-commit 按改动目的分批提交当前任务，全部成功后推送并核对远端。"
