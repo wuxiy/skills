@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目长期记忆"
+  short_description: "初始化或审查仓库文档记忆，核对既有规则、交接证据与下一步"
+  default_prompt: "请用 $w-project-memory 只读审查当前仓库的文档职责和交接证据，给出最小改动建议。"

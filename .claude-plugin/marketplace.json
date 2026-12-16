@@ -4,13 +4,13 @@
     "name": "wuxiy"
   },
   "metadata": {
-    "description": "Claude Code skills library by wuxiy — code review/refactor, README authoring, plan/code review, session retro, and skill-authoring tools",
+    "description": "Claude Code skills library by wuxiy — code review/refactor, README authoring, plan/code review, project memory, session retro, and skill-authoring tools",
     "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "w-skills",
-      "description": "Code review/refactor, README authoring, plan/code review, retro, and skill-authoring tools for Claude Code",
+      "description": "Code review/refactor, README authoring, plan/code review, project memory, retro, and skill-authoring tools for Claude Code",
       "source": "./",
       "strict": false,
       "skills": [
@@ -18,6 +18,7 @@
         "./skills/w-create-readme",
         "./skills/w-retro",
         "./skills/w-review",
+        "./skills/w-project-memory",
         "./skills/skill-creator"
       ]
     }
