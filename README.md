@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 开工前审方案，合并前审代码 | [w-review](skills/w-review/SKILL.md) | 只读评审，列出证据、阻断项、可选改进和不确定之处 |
 | 功能做完后重构，或整理多轮补丁 | [w-code-refactor](skills/w-code-refactor/SKILL.md) | 在保持行为的前提下逐步修改和验证。支持 full 和 cleanup 两种模式 |
+| 把混合改动按目的分批提交 | [w-batch-commit](skills/w-batch-commit/SKILL.md) | Agent 分组并撰写消息，Python 脚本逐批提交。明确要求推送时，全部成功后一次推送并回读远端 |
 | 为项目撰写或更新 README | [w-create-readme](skills/w-create-readme/SKILL.md) | 根据实际代码和使用方式编写，核实命令、路径与链接 |
 | 项目交接、初始化或核查长期记忆 | [w-project-memory](skills/w-project-memory/SKILL.md) | 预览文档变更、复用已有约定、核对验收证据。附 Python 3.9+ 脚本和模板 |
 | 复盘协作过程、定位长记录中的卡点 | [w-retro](skills/w-retro/SKILL.md) | 默认只读，产出可核查的优化清单 |
@@ -31,6 +32,8 @@
 安装后可以尝试下列请求。
 
 > 用 w-review 审查这个方案，按影响列出必须补齐的验收条件，只给意见。
+
+> 用 w-batch-commit 将本次功能和文档分批提交并推送，保留其他改动。
 
 > 用 w-project-memory 只读核对当前项目的有效规格、上次被测版本和下一步。
 

@@ -12,3 +12,16 @@
 - 插件清单严格校验通过，6 个登记目录、技能名称和 README 入口一致。随包校验器通过 6 份技能文档。w-review、w-code-refactor 与 w-create-readme 的版本移入 `metadata.version`，版本值、触发描述和正文未变。
 - 项目记忆检查通过，重复预览保留四份入口文件。本地链接有效。w-project-memory 独立包与源仓库展开后的 8 个文件一致，单独复制后可只读预览。
 - 未重跑历史评测、安装客户端插件或逐一验证外部链接。下次新增或改名时，按[贡献指南](../docs/creating-skills.md)同时核对目录、清单和选型表。
+
+## 分批提交与推送
+
+- [x] 核对 Matt Pocock 与其他开源技能能否由 Agent 分组写消息，脚本执行多次提交、一次推送。
+- [x] 优先复用匹配实现，缺口明确时新增独立技能并登记。区分“分批提交并推送”和“只给拆分建议”。
+- [x] 在临时仓库验证分组、授权边界、失败与重跑，检查清单和文档，记录结果。
+
+### 选型与验证
+
+- [Matt Pocock 的 implement](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md) 负责实现、提交与评审。[conventional-commit-batcher](https://github.com/cnkang/skills/blob/main/conventional-commit-batcher/SKILL.md) 提供分组流程和检查脚本。[hc](https://github.com/deligoez/hc) 可按计划拆分代码块并提交，仍需另行推送。[unbraid](https://github.com/aulianza/unbraid) 能统一推送，分组和消息需要调用模型。
+- [w-batch-commit](../skills/w-batch-commit/SKILL.md) 复用当前 Agent 的上下文，按文件编号传入全部消息与分组，脚本只依赖 Python 标准库与 Git。已登记清单和 README。仅支持整文件和远端同名分支，失败保留已完成的批次。
+- 独立复制后运行 `python3 -B w-batch-commit/evals/test_batch_commit.py -v`。[9 项集成测试](../skills/w-batch-commit/evals/test_batch_commit.py) 在 Python 3.9.6 和 3.14.3、Git 2.50.1 下均通过。临时裸仓库验证两次提交只推一次、远端回读、未选暂存项保留、旧计划拒绝、钩子失败、领先提交与分叉等情况。
+- 插件清单严格校验、7 个技能入口和本地链接检查通过。隔离测试只使用本地裸远端，未量化 token 差异。实际发布时单独核对客户端触发和真实远端回读。
