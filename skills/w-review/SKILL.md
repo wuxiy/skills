@@ -7,7 +7,8 @@ description: >-
   当用户说「review 这段代码」「看看这个 MR / diff / PR」「有没有问题」「合并前帮我审一遍」
   「这个实现有没有风险」时走 code。
   与 w-code-refactor 的区别：本技能只审不改，产出是评审结论与证据；要动手改代码请用 w-code-refactor。
-version: 1.1.0
+metadata:
+  version: "1.1.0"
 ---
 
 # Review（方案评审 / 代码 review）

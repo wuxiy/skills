@@ -10,7 +10,8 @@ description: >-
   asks to optimize or restructure already-written code, to consolidate messy incremental
   patches into a clean solution, or says things like "以上实现是否考虑了重复逻辑和设计问题"
   or "看看是不是补丁叠补丁式的修改", even if they do not explicitly use the word "refactor".
-version: 1.1.0
+metadata:
+  version: "1.1.0"
 ---
 
 # 代码重构 Review（Code Refactor）

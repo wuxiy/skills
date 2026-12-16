@@ -8,7 +8,8 @@ description: >-
   Produces an appealing, accurate, well-structured README.md by first reading the actual
   codebase, then verifying every command, path and link it claims. Make sure to use this
   skill whenever the user mentions README, even casually like "这项目该有个 README 了".
-version: 1.0.0
+metadata:
+  version: "1.0.0"
 ---
 
 # 撰写 README（Create README）

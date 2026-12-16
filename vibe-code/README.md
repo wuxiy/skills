@@ -96,9 +96,10 @@
 | [ai-reliable-engineering.md](experience/ai-reliable-engineering.md) | AI 可靠系统工程三环：目标对齐(苏格拉底式需求获取) / 路径探索(四维权衡+probe+ADR) / 循迹前行(变更追溯+最小E2E验收)。 |
 | [codex-skills-trio.md](experience/codex-skills-trio.md) | Codex 三件套 Skills：planning-with-files(长任务外部记忆) / karpathy-guidelines(约束别乱改，完整版见 [prompts/karpathy-guidelines.md](prompts/karpathy-guidelines.md)) / agent-browser(写完自验网页) + 适用场景与第三方 Skill 避坑。 |
 | [codex-config.md](experience/codex-config.md) | Codex 5.6 专业设置：固定模型 + Reasoning Effort、任务 Profile、项目级配置、Lifecycle Hooks。 |
-| [best-practices.md](experience/best-practices.md) | **总纲：AI 编码 20 条规则**，按需求 / 规则 / 编码 / 排查 / 审查 / 发布 / 复盘六段排布，含可整段粘贴进 AGENTS.md 的精简版。附 `/better-harness`、业务术语表两个日常动作。 |
+| [best-practices.md](experience/best-practices.md) | **总纲：AI 编码 20 条规则**，按需求 / 规则 / 编码 / 排查 / 审查 / 发布 / 复盘七个阶段排布，含可整段粘贴进 AGENTS.md 的精简版。附 `/better-harness`、业务术语表两个日常动作。 |
 
 ## 相关板块
 
-- **第三方仓库收录**（Archify、DSH 等）：见 [ai-repos/](../ai-repos/README.md)
-- **可加载 Agent 技能**：见 [../skills/](../skills/)（经插件加载，非文档）
+- [第三方仓库索引](../ai-repos/README.md)提供工具选型和使用说明。
+- [技能选择与安装](../README.md#按任务选择技能)列出可安装的技能及各自的职责。
+- [项目维护约定](../docs/project.md)说明文章、插件与评测的归属。
